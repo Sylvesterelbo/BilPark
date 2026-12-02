@@ -1,0 +1,568 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BilparkGUI.CSharp.ViewModels"
+        xmlns:models="using:BilPark.Core.Models"
+        x:Class="BilparkGUI.CSharp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        x:CompileBindings="False"
+        Title="BilPark Manager"
+        Width="1200"
+        Height="850"
+        MinWidth="950"
+        MinHeight="650"
+        Background="#11131C"
+        Foreground="#FFFFFF"
+        WindowStartupLocation="CenterScreen">
+
+	<Window.Styles>
+
+		<Style Selector="Button">
+			<Setter Property="Background"
+                    Value="#6366F1"/>
+			<Setter Property="Foreground"
+                    Value="White"/>
+			<Setter Property="CornerRadius"
+                    Value="8"/>
+			<Setter Property="Padding"
+                    Value="16,10"/>
+			<Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
+		</Style>
+
+		<Style Selector="Button.secondary">
+			<Setter Property="Background"
+                    Value="#30354A"/>
+		</Style>
+
+		<Style Selector="Button.danger">
+			<Setter Property="Background"
+                    Value="#B91C1C"/>
+		</Style>
+
+		<Style Selector="TextBox">
+			<Setter Property="Background"
+                    Value="#11131C"/>
+			<Setter Property="Foreground"
+                    Value="White"/>
+			<Setter Property="CornerRadius"
+                    Value="6"/>
+			<Setter Property="MinHeight"
+                    Value="38"/>
+		</Style>
+
+		<Style Selector="ComboBox">
+			<Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
+			<Setter Property="MinHeight"
+                    Value="38"/>
+		</Style>
+
+		<Style Selector="TextBlock.heading">
+			<Setter Property="FontSize"
+                    Value="20"/>
+			<Setter Property="FontWeight"
+                    Value="SemiBold"/>
+		</Style>
+
+		<Style Selector="TextBlock.label">
+			<Setter Property="Foreground"
+                    Value="#A5ADC0"/>
+			<Setter Property="FontSize"
+                    Value="13"/>
+		</Style>
+
+		<Style Selector="Border.panel">
+			<Setter Property="Background"
+                    Value="#1D2130"/>
+			<Setter Property="CornerRadius"
+                    Value="12"/>
+			<Setter Property="Padding"
+                    Value="20"/>
+		</Style>
+
+	</Window.Styles>
+
+	<Grid RowDefinitions="Auto,Auto,*"
+          Margin="25">
+
+		<!-- HEADER -->
+
+		<StackPanel Grid.Row="0"
+                    Margin="0,0,0,25"
+                    Spacing="5">
+
+			<TextBlock Text="BilPark Manager"
+                       FontSize="32"
+                       FontWeight="Bold"/>
+
+			<TextBlock
+                Text="Administration af elektriske køretøjer"
+                Foreground="#A5ADC0"
+                FontSize="15"/>
+
+		</StackPanel>
+
+		<!-- STATISTIK -->
+
+		<Grid Grid.Row="1"
+              ColumnDefinitions="*,*,*,*"
+              Margin="0,0,0,20">
+
+			<Border Grid.Column="0"
+                    Classes="panel"
+                    Margin="0,0,10,0">
+
+				<StackPanel Spacing="8">
+
+					<TextBlock Text="Køretøjer"
+                               Classes="label"/>
+
+					<TextBlock
+                        Text="{Binding AntalKoeretoejer}"
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#818CF8"/>
+
+				</StackPanel>
+
+			</Border>
+
+			<Border Grid.Column="1"
+                    Classes="panel"
+                    Margin="0,0,10,0">
+
+				<StackPanel Spacing="8">
+
+					<TextBlock Text="Gennemsnitligt batteri"
+                               Classes="label"/>
+
+					<TextBlock
+                        Text="{Binding GennemsnitBatteri,
+                               StringFormat='{}{0:F1}%'}"
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#22C55E"/>
+
+				</StackPanel>
+
+			</Border>
+
+			<Border Grid.Column="2"
+                    Classes="panel"
+                    Margin="0,0,10,0">
+
+				<StackPanel Spacing="8">
+
+					<TextBlock Text="Kritiske køretøjer"
+                               Classes="label"/>
+
+					<TextBlock
+                        Text="{Binding KritiskeKoeretoejer}"
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#EF4444"/>
+
+				</StackPanel>
+
+			</Border>
+
+			<Border Grid.Column="3"
+                    Classes="panel">
+
+				<StackPanel Spacing="8">
+
+					<TextBlock Text="Forbrug (procentpoint)"
+                               Classes="label"/>
+
+					<TextBlock
+                        Text="{Binding SamletForbrug}"
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#EAB308"/>
+
+				</StackPanel>
+
+			</Border>
+
+		</Grid>
+
+		<!-- HOVEDINDHOLD -->
+
+		<Grid Grid.Row="2"
+              ColumnDefinitions="320,*">
+
+			<!-- VENSTRE SIDE -->
+
+			<Border Grid.Column="0"
+                    Classes="panel"
+                    Margin="0,0,15,0">
+
+				<ScrollViewer>
+
+					<StackPanel Spacing="10">
+
+						<TextBlock Text="Opret køretøj"
+                                   Classes="heading"
+                                   Margin="0,0,0,10"/>
+
+						<TextBlock Text="Registreringsnummer"
+                                   Classes="label"/>
+
+						<TextBox
+                            Text="{Binding Registreringsnummer}"
+                            Watermark="AB12345"/>
+
+						<TextBlock Text="Køretøjstype"
+                                   Classes="label"/>
+
+						<ComboBox
+                            ItemsSource="{Binding Koeretojstyper}"
+                            SelectedItem="{Binding ValgtType}"/>
+
+						<TextBlock Text="Batteriprocent"
+                                   Classes="label"/>
+
+						<TextBox
+                            Text="{Binding BatteriProcent}"
+                            Watermark="0 - 100"/>
+
+						<TextBlock Text="Kilometerstand"
+                                   Classes="label"/>
+
+						<TextBox
+                            Text="{Binding Kilometerstand}"/>
+
+						<TextBlock Text="Batterikapacitet (kWh)"
+                                   Classes="label"/>
+
+						<TextBox
+                            Text="{Binding BatteriKapacitet}"/>
+
+						<TextBlock Text="Forbrug (kWh/100 km)"
+                                   Classes="label"/>
+
+						<TextBox Text="{Binding Forbrug}"/>
+
+						<StackPanel
+                            IsVisible="{Binding ErElVarebil}"
+                            Spacing="8">
+
+							<TextBlock Text="Last (kg)"
+                                       Classes="label"/>
+
+							<TextBox Text="{Binding LastKg}"/>
+
+						</StackPanel>
+
+						<Button Content="Opret køretøj"
+                                Command="{Binding OpretKoeretojCommand}"
+                                IsEnabled="{Binding KanRedigere}"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,10,0,0"/>
+
+						<TextBlock Text="{Binding Fejlbesked}"
+                                   Foreground="#F87171"
+                                   TextWrapping="Wrap"/>
+
+					</StackPanel>
+
+				</ScrollViewer>
+
+			</Border>
+
+			<!-- HØJRE SIDE -->
+
+			<Grid Grid.Column="1"
+                  RowDefinitions="*,Auto,Auto">
+
+				<!-- KØRETØJSLISTE -->
+
+				<Border Grid.Row="0"
+                        Classes="panel">
+
+					<Grid RowDefinitions="Auto,*,Auto">
+
+						<TextBlock Grid.Row="0"
+                                   Text="Køretøjspark"
+                                   Classes="heading"
+                                   Margin="0,0,0,15"/>
+
+						<ListBox Grid.Row="1"
+                                 ItemsSource="{Binding Koeretoejer}"
+                                 SelectedItem="{Binding ValgtKoeretoj}"
+                                 Background="Transparent">
+
+							<ListBox.DataTemplates>
+
+								<!-- ELBIL TEMPLATE -->
+
+								<DataTemplate
+                                    DataType="models:ElBil">
+
+									<Border Background="#282D40"
+                                            CornerRadius="8"
+                                            Padding="15"
+                                            Margin="0,4">
+
+										<Grid ColumnDefinitions="*,150">
+
+											<StackPanel Spacing="5">
+
+												<TextBlock
+                                                    Text="{Binding Registreringsnummer}"
+                                                    FontSize="19"
+                                                    FontWeight="Bold"/>
+
+												<TextBlock Text="Elbil"
+                                                           Foreground="#818CF8"/>
+
+												<TextBlock
+                                                    Text="{Binding Kilometerstand,
+                                                    StringFormat='Kilometer: {0:F0}'}"
+                                                    Foreground="#A5ADC0"/>
+
+												<TextBlock
+                                                    Text="{Binding BatteriKapacitetKWh,
+                                                    StringFormat='Kapacitet: {0} kWh'}"
+                                                    Foreground="#A5ADC0"/>
+
+												<TextBlock
+                                                    Text="{Binding Raekkevidde,
+                                                    StringFormat='Rækkevidde: {0:F1} km'}"/>
+
+											</StackPanel>
+
+											<StackPanel Grid.Column="1"
+                                                        Spacing="8"
+                                                        VerticalAlignment="Center">
+
+												<TextBlock
+                                                    Text="{Binding BatteriProcent,
+                                                    StringFormat='{}{0}%'}"
+                                                    FontSize="24"
+                                                    FontWeight="Bold"
+                                                    HorizontalAlignment="Center"/>
+
+												<ProgressBar
+                                                    Minimum="0"
+                                                    Maximum="100"
+                                                    Value="{Binding BatteriProcent}"
+                                                    Foreground="#22C55E"
+                                                    Height="8"/>
+
+											</StackPanel>
+
+										</Grid>
+
+									</Border>
+
+								</DataTemplate>
+
+								<!-- ELVAREBIL TEMPLATE -->
+
+								<DataTemplate
+                                    DataType="models:ElVarebil">
+
+									<Border Background="#282D40"
+                                            CornerRadius="8"
+                                            Padding="15"
+                                            Margin="0,4">
+
+										<Grid ColumnDefinitions="*,150">
+
+											<StackPanel Spacing="5">
+
+												<TextBlock
+                                                    Text="{Binding Registreringsnummer}"
+                                                    FontSize="19"
+                                                    FontWeight="Bold"/>
+
+												<TextBlock Text="Elvarebil"
+                                                           Foreground="#EAB308"/>
+
+												<TextBlock
+                                                    Text="{Binding Kilometerstand,
+                                                    StringFormat='Kilometer: {0:F0}'}"
+                                                    Foreground="#A5ADC0"/>
+
+												<TextBlock
+                                                    Text="{Binding LastKg,
+                                                    StringFormat='Last: {0} kg'}"
+                                                    Foreground="#EAB308"/>
+
+												<TextBlock
+                                                    Text="{Binding Raekkevidde,
+                                                    StringFormat='Rækkevidde: {0:F1} km'}"/>
+
+											</StackPanel>
+
+											<StackPanel Grid.Column="1"
+                                                        Spacing="8"
+                                                        VerticalAlignment="Center">
+
+												<TextBlock
+                                                    Text="{Binding BatteriProcent,
+                                                    StringFormat='{}{0}%'}"
+                                                    FontSize="24"
+                                                    FontWeight="Bold"
+                                                    HorizontalAlignment="Center"/>
+
+												<ProgressBar
+                                                    Minimum="0"
+                                                    Maximum="100"
+                                                    Value="{Binding BatteriProcent}"
+                                                    Foreground="#EAB308"
+                                                    Height="8"/>
+
+											</StackPanel>
+
+										</Grid>
+
+									</Border>
+
+								</DataTemplate>
+
+							</ListBox.DataTemplates>
+
+						</ListBox>
+
+						<StackPanel Grid.Row="2"
+                                    Spacing="10"
+                                    Margin="0,15,0,0">
+
+							<StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+
+								<Button
+                                    Content="Beregn rækkevidde"
+                                    Command="{Binding BeregnRaekkeviddeCommand}"/>
+
+								<Button
+                                    Content="Slet køretøj"
+                                    Classes="danger"
+                                    IsEnabled="{Binding KanRedigere}"
+                                    Command="{Binding SletKoeretojCommand}"/>
+
+							</StackPanel>
+
+							<TextBlock
+                                Text="{Binding RaekkeviddeResultat}"
+                                Foreground="#818CF8"
+                                FontSize="16"
+                                FontWeight="SemiBold"/>
+
+						</StackPanel>
+
+					</Grid>
+
+				</Border>
+
+				<!-- OVERVÅGNING OG SIMULATION -->
+
+				<Border Grid.Row="1"
+                        Classes="panel"
+                        Margin="0,15,0,0">
+
+					<StackPanel Spacing="12">
+
+						<TextBlock
+                            Text="Overvågning og simulation"
+                            Classes="heading"/>
+
+						<Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto">
+
+							<Button Grid.Row="0"
+                                    Grid.Column="0"
+                                    Content="Start overvågning"
+                                    Command="{Binding StartOvervaagningCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,5,5"/>
+
+							<Button Grid.Row="0"
+                                    Grid.Column="1"
+                                    Content="Stop overvågning"
+                                    Classes="secondary"
+                                    Command="{Binding StopOvervaagningCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="5,0,0,5"/>
+
+							<Button Grid.Row="1"
+                                    Grid.Column="0"
+                                    Content="Start simulation"
+                                    Command="{Binding StartSimulationCommand}"
+                                    IsEnabled="{Binding KanRedigere}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,5,5,0"/>
+
+							<Button Grid.Row="1"
+                                    Grid.Column="1"
+                                    Content="Stop simulation"
+                                    Classes="danger"
+                                    Command="{Binding StopSimulationCommand}"
+                                    IsEnabled="{Binding SimulationAktiv}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="5,5,0,0"/>
+
+						</Grid>
+
+						<TextBlock
+                            Text="{Binding Statusbesked}"
+                            Foreground="{Binding StatusFarve}"
+                            TextWrapping="Wrap"
+                            FontWeight="SemiBold"/>
+
+					</StackPanel>
+
+				</Border>
+
+				<!-- ADVARSLER -->
+
+				<Border Grid.Row="2"
+                        Classes="panel"
+                        Margin="0,15,0,0">
+
+					<StackPanel Spacing="10">
+
+						<Grid ColumnDefinitions="*,Auto">
+
+							<TextBlock Text="Batteriadvarsler"
+                                       Classes="heading"/>
+
+							<Button Grid.Column="1"
+                                    Content="Ryd"
+                                    Classes="secondary"
+                                    Command="{Binding RydAdvarslerCommand}"/>
+
+						</Grid>
+
+						<ListBox
+                            ItemsSource="{Binding Advarsler}"
+                            Background="Transparent"
+                            MaxHeight="100">
+
+							<ListBox.ItemTemplate>
+
+								<DataTemplate>
+
+									<TextBlock Text="{Binding}"
+                                               Foreground="#F87171"
+                                               TextWrapping="Wrap"/>
+
+								</DataTemplate>
+
+							</ListBox.ItemTemplate>
+
+						</ListBox>
+
+					</StackPanel>
+
+				</Border>
+
+			</Grid>
+
+		</Grid>
+
+	</Grid>
+
+</Window>

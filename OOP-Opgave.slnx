@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BilPark.Core/BilPark.Core.csproj" Id="0a25cc7a-307f-4007-b199-b7de33b92c6f" />
+  <Project Path="BilparkGUI.CSharp/BilparkGUI.CSharp.csproj" />
+  <Project Path="OOP-Opgave/OOP-Opgave.csproj" />
+</Solution>
